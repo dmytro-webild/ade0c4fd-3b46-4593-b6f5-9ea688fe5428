@@ -8,32 +8,25 @@ import { StyleProvider } from "@/components/ui/StyleProvider";
 export default function Layout() {
   const navItems = [
   {
-    "name": "About",
-    "href": "#about"
+    "name": "About",    "href": "#about"
   },
   {
-    "name": "Products",
-    "href": "#products"
+    "name": "Products",    "href": "#products"
   },
   {
-    "name": "Reviews",
-    "href": "#testimonials"
+    "name": "Reviews",    "href": "#testimonials"
   },
   {
-    "name": "Contact",
-    "href": "#contact"
+    "name": "Contact",    "href": "#contact"
   },
   {
-    "name": "Hero",
-    "href": "#hero"
+    "name": "Hero",    "href": "#hero"
   },
   {
-    "name": "Metrics",
-    "href": "#metrics"
+    "name": "Metrics",    "href": "#metrics"
   },
   {
-    "name": "Pricing",
-    "href": "#pricing"
+    "name": "Pricing",    "href": "#pricing"
   }
 ];
 
@@ -42,47 +35,37 @@ export default function Layout() {
       <SiteBackgroundSlot />
       <SectionErrorBoundary name="navbar">
         <NavbarFloatingLogo
-      logo="FreshBaked"
-      logoImageSrc="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=150&h=150&fit=crop&q=80"
-      ctaButton={{
-        text: "Order Now",
-        href: "#contact",
-      }}
-     navItems={navItems} />
+          logo="FreshBaked"
+          logoImageSrc="https://storage.googleapis.com/webild/default/no-image.jpg?id=mw7g6x"
+          ctaButton={{
+            text: "Order Now",            href: "#contact"}}
+          navItems={navItems} />
       </SectionErrorBoundary>
       <main className="flex-grow">
         <Outlet />
       </main>
       <SectionErrorBoundary name="footer">
         <FooterBrand
-      brand="FreshBaked Bakery"
-      columns={[
-        {
-          items: [
+          brand="FreshBaked Bakery"
+          columns={[
             {
-              label: "About Us",
-              href: "#about",
+              items: [
+                {
+                  label: "About Us",                  href: "#about"},
+                {
+                  label: "Menu",                  href: "#products"},
+              ],
             },
             {
-              label: "Menu",
-              href: "#products",
+              items: [
+                {
+                  label: "Order Online",                  href: "#contact"},
+                {
+                  label: "Privacy",                  href: "#"},
+              ],
             },
-          ],
-        },
-        {
-          items: [
-            {
-              label: "Order Online",
-              href: "#contact",
-            },
-            {
-              label: "Privacy",
-              href: "#",
-            },
-          ],
-        },
-      ]}
-    />
+          ]}
+        />
       </SectionErrorBoundary>
     </StyleProvider>
   );
